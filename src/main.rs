@@ -1,8 +1,10 @@
+#![windows_subsystem = "windows"]
+
 use std::time::Instant;
 
 use lol_reminder::bevy_immediate::*;
 use lol_reminder::bevy_immediate::Button;
-use bevy::{input::{keyboard::KeyboardInput, mouse::MouseWheel}, prelude::*, color::palettes::css::*};
+use bevy::{/*input::{keyboard::KeyboardInput, mouse::MouseWheel},*/ prelude::*, color::palettes::css::*};
 
 #[bevy_main]
 fn main() {
@@ -32,15 +34,15 @@ pub fn main_thread(
   mut com: Commands,
   data: Option<ResMut<ProgData>>,
   asset_server: Res<AssetServer>,
-  time: Res<Time>,
+  //time: Res<Time>,
   mut window: Query<&mut Window>,
-  mut cam: Query<&mut Camera2d>,
-  k: Res<ButtonInput<KeyCode>>,
+  //mut cam: Query<&mut Camera2d>,
+  //k: Res<ButtonInput<KeyCode>>,
   m: Res<ButtonInput<MouseButton>>,
-  mut ki: MessageReader<KeyboardInput>,
-  mut mw: MessageReader<MouseWheel>,
-  t: Res<Touches>,
-  mut exit: MessageWriter<AppExit>,
+  //mut ki: MessageReader<KeyboardInput>,
+  //mut mw: MessageReader<MouseWheel>,
+  //t: Res<Touches>,
+  //mut exit: MessageWriter<AppExit>,
 ) {
   if let Some(mut data) = data {
   
@@ -49,7 +51,7 @@ pub fn main_thread(
     let font = asset_server.load("Roboto-Mono.ttf");
     let vh = 5.0;
     
-    let mut win = window.single_mut().expect("oops");
+    let /*mut*/ win = window.single_mut().expect("oops");
     clear_background(WHITE, &win, &mut com);
     
     let font_size = 30.0;
